@@ -1,0 +1,98 @@
+{
+  "154": {
+    "class_type": "AnimaPromptPlus",
+    "inputs": {
+      "quality_prompt": "",
+      "artist_tags": "@eric \\(tianqijiang\\), ",
+      "character_tags": "",
+      "clothing_tags": "",
+      "pose_tags": "",
+      "background_tags": "",
+      "extra_prompt": "��ҹ�޺��ͷ��1girl, silver hair, blue eyes, cinematic lighting",
+      "separator": ", "
+    }
+  },
+  "163": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "(worst quality, low quality:1.4), (zombie, sketch, interlocked fingers, comic),\n(bad anatomy), (deformed), (disfigured), (bad proportions), (extra limbs), (cloned face), (missing legs), (missing arms), (extra legs), (extra arms), (fused fingers), (too many fingers), (long neck),\n(text, signature, watermark, username, artist name, logo, copyright name, title, date:1.4),\nlowres, bad hands, error, missing fingers, extra digit, fewer fingers, cropped, jpeg artifacts, blurry, mutation, body horror, multiple breasts, mutated hands, bad feet, fused feet, poorly drawn hands, poorly drawn face,\n3d, realistic, photorealistic, lip, nose",
+      "clip": [
+        "164",
+        0
+      ]
+    }
+  },
+  "164": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    }
+  },
+  "166": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": [
+        "154",
+        0
+      ],
+      "clip": [
+        "164",
+        0
+      ]
+    }
+  },
+  "171": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "二次元\\anima-turbo-lora-v0.2.safetensors",
+      "strength_model": 1.0,
+      "model": [
+        "165",
+        0
+      ]
+    }
+  },
+  "174": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 112740366752,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "denoise": 1.0,
+      "model": [
+        "171",
+        0
+      ],
+      "positive": [
+        "166",
+        0
+      ],
+      "negative": [
+        "163",
+        0
+      ],
+      "latent_image": [
+        "177",
+        0
+      ]
+    }
+  },
+  "177": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": [
+        "176",
+        0
+      ],
+      "height": [
+        "176",
+        1
+      ],
+      "batch_size": 1
+    }
+  }
+}

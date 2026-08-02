@@ -1,0 +1,74 @@
+{
+  "name": "tavo-comfyui-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tavo 与本机 ComfyUI 之间的 Windows 桌面中转软件",
+  "main": "dist-electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "dev:renderer": "vite --host 127.0.0.1 --port 5173",
+    "dev:electron": "wait-on http://127.0.0.1:5173 && npm run build:electron && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron dist-electron/main.cjs",
+    "dev:server": "tsx server/index.ts",
+    "test": "vitest run",
+    "build:electron": "esbuild electron/main.ts --bundle --platform=node --format=cjs --outfile=dist-electron/main.cjs --external:electron && esbuild electron/preload.ts --bundle --platform=node --format=cjs --outfile=dist-electron/preload.js --external:electron",
+    "build": "tsc -p tsconfig.json && vite build && npm run build:electron",
+    "preview": "vite preview",
+    "backup:data": "node scripts/backup-data.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "cors": "^2.8.5",
+    "cross-env": "^7.0.3",
+    "electron": "^33.3.0",
+    "electron-builder": "^25.1.8",
+    "electron-is-dev": "^3.0.1",
+    "esbuild": "^0.24.2",
+    "express": "^4.21.2",
+    "nanoid": "^5.0.9",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8",
+    "wait-on": "^8.0.1",
+    "zod": "^3.24.1"
+  },
+  "build": {
+    "appId": "fun.tavo.comfyui.bridge",
+    "productName": "Tavo ComfyUI Bridge",
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "data",
+        "to": "data",
+        "filter": [
+          "config.json",
+          "workflows.json"
+        ]
+      }
+    ],
+    "directories": {
+      "output": "release-v5"
+    },
+    "win": {
+      "target": "portable"
+    }
+  }
+}

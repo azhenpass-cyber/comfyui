@@ -1,0 +1,987 @@
+{
+  "id": "1d367ebe-cf07-4c87-b73a-db40277e6d53",
+  "last_node_id": 191,
+  "last_link_id": 383,
+  "nodes": [
+    {
+      "id": 165,
+      "type": "UNETLoader",
+      "pos": [
+        -3642.835835489471,
+        -4849.948902565461
+      ],
+      "size": [
+        270,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            343
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.9.2",
+        "Node name for S&R": "UNETLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "二次元\\Anima base-v1.0.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 177,
+      "type": "EmptyLatentImage",
+      "pos": [
+        -3881.6788106960853,
+        -4850.610059590269
+      ],
+      "size": [
+        210,
+        106
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 339
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 340
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            341
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.26.0",
+        "Node name for S&R": "EmptyLatentImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        512,
+        512,
+        1
+      ]
+    },
+    {
+      "id": 176,
+      "type": "ResolutionSelector",
+      "pos": [
+        -3881.4312884118285,
+        -4681.813760941316
+      ],
+      "size": [
+        210,
+        126
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "aspect_ratio",
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio"
+          },
+          "link": null
+        },
+        {
+          "label": "megapixels",
+          "name": "megapixels",
+          "type": "FLOAT",
+          "widget": {
+            "name": "megapixels"
+          },
+          "link": null
+        },
+        {
+          "label": "multiple",
+          "name": "multiple",
+          "type": "INT",
+          "widget": {
+            "name": "multiple"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "width",
+          "name": "width",
+          "type": "INT",
+          "links": [
+            339
+          ]
+        },
+        {
+          "label": "height",
+          "name": "height",
+          "type": "INT",
+          "links": [
+            340
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.26.0",
+        "Node name for S&R": "ResolutionSelector",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "9:16 (Portrait Widescreen)",
+        1,
+        8
+      ]
+    },
+    {
+      "id": 164,
+      "type": "CLIPLoader",
+      "pos": [
+        -3926.338835489475,
+        -5050.299902565465
+      ],
+      "size": [
+        270,
+        150
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            327,
+            328
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.9.2",
+        "Node name for S&R": "CLIPLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "qwen_3_06b_base.safetensors",
+        "lumina2",
+        "default"
+      ]
+    },
+    {
+      "id": 161,
+      "type": "VAEDecode",
+      "pos": [
+        -3352.969963464297,
+        -4804.977108509124
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "Latent",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 324
+        },
+        {
+          "label": "VAE",
+          "name": "vae",
+          "type": "VAE",
+          "link": 325
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            345
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.9.2",
+        "Node name for S&R": "VAEDecode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 159,
+      "type": "VAELoader",
+      "pos": [
+        -3641.5048354894716,
+        -5026.639902565462
+      ],
+      "size": [
+        270,
+        80
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            325
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.9.2",
+        "Node name for S&R": "VAELoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ]
+    },
+    {
+      "id": 178,
+      "type": "PreviewImage",
+      "pos": [
+        -2878.5675938686913,
+        -4591.947820946168
+      ],
+      "size": [
+        387.4810571302289,
+        611.9635214005802
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 345
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            346
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.26.0",
+        "Node name for S&R": "PreviewImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 174,
+      "type": "KSampler",
+      "pos": [
+        -3217.6477754478396,
+        -4305.96416862573
+      ],
+      "size": [
+        270,
+        560
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 335
+        },
+        {
+          "label": "正面条件",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 336
+        },
+        {
+          "label": "负面条件",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 337
+        },
+        {
+          "label": "Latent",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 341
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Latent",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            324
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.9.2",
+        "Node name for S&R": "KSampler",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        849666709370961,
+        "randomize",
+        10,
+        1,
+        "er_sde",
+        "simple",
+        1
+      ]
+    },
+    {
+      "id": 166,
+      "type": "CLIPTextEncode",
+      "pos": [
+        -3317.915507841445,
+        -4584.912234534447
+      ],
+      "size": [
+        420,
+        220
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "CLIP",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 328
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 383
+        }
+      ],
+      "outputs": [
+        {
+          "label": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            336
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.9.2",
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "masterpiece, best quality, highres, 1girl, solo, bishoujo, young woman, looking at viewer, calm, black hair, ponytail, purple eyes, glasses, tall, slender, school uniform, neck ribbon, standing, holding notebook, upper body, dormitory living room, sofa, window, afternoon, sunlight, warm lighting, indoor, detailed eyes, detailed face, detailed hair, depth of field, bokeh"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 163,
+      "type": "CLIPTextEncode",
+      "pos": [
+        -3371.4880203019984,
+        -4917.95728758737
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "CLIP",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 327
+        }
+      ],
+      "outputs": [
+        {
+          "label": "条件",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            337
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.9.2",
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "(worst quality, low quality:1.4), (zombie, sketch, interlocked fingers, comic),\n(bad anatomy), (deformed), (disfigured), (bad proportions), (extra limbs), (cloned face), (missing legs), (missing arms), (extra legs), (extra arms), (fused fingers), (too many fingers), (long neck),\n(text, signature, watermark, username, artist name, logo, copyright name, title, date:1.4),\nlowres, bad hands, error, missing fingers, extra digit, fewer fingers, cropped, jpeg artifacts, blurry, mutation, body horror, multiple breasts, mutated hands, bad feet, fused feet, poorly drawn hands, poorly drawn face,\n3d, realistic, photorealistic, lip, nose"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 171,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -3645.663152945289,
+        -4681.2581723887315
+      ],
+      "size": [
+        222.80729414838834,
+        91.07543834901207
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 343
+        }
+      ],
+      "outputs": [
+        {
+          "label": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            335
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.24.0",
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "二次元\\anima-turbo-lora-v0.2.safetensors",
+        1
+      ]
+    },
+    {
+      "id": 157,
+      "type": "ShowText|pysssss",
+      "pos": [
+        -2895.803414509464,
+        -3922.3882945436253
+      ],
+      "size": [
+        438.42102581231575,
+        134.64905079232994
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 15,
+      "mode": 4,
+      "inputs": [
+        {
+          "label": "文本",
+          "name": "text",
+          "type": "STRING",
+          "link": 382
+        }
+      ],
+      "outputs": [
+        {
+          "label": "字符串",
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": [
+            383
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-custom-scripts",
+        "ver": "1.2.5",
+        "Node name for S&R": "ShowText|pysssss",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "@kiek qaq, hatsune miku, vocaloid, 1girl, aqua eyes, blue eyes, very long hair, aqua hair, long hair, twintails, detached sleeves, legs over head, "
+      ]
+    },
+    {
+      "id": 154,
+      "type": "AnimaPromptPlus",
+      "pos": [
+        -2339.419451890827,
+        -4647.774078499148
+      ],
+      "size": [
+        276.9131797876571,
+        616
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "quality_prompt",
+          "name": "quality_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "quality_prompt"
+          },
+          "link": null
+        },
+        {
+          "label": "artist_tags",
+          "name": "artist_tags",
+          "type": "STRING",
+          "widget": {
+            "name": "artist_tags"
+          },
+          "link": null
+        },
+        {
+          "label": "character_tags",
+          "name": "character_tags",
+          "type": "STRING",
+          "widget": {
+            "name": "character_tags"
+          },
+          "link": null
+        },
+        {
+          "label": "clothing_tags",
+          "name": "clothing_tags",
+          "type": "STRING",
+          "widget": {
+            "name": "clothing_tags"
+          },
+          "link": null
+        },
+        {
+          "label": "pose_tags",
+          "name": "pose_tags",
+          "type": "STRING",
+          "widget": {
+            "name": "pose_tags"
+          },
+          "link": null
+        },
+        {
+          "label": "background_tags",
+          "name": "background_tags",
+          "type": "STRING",
+          "widget": {
+            "name": "background_tags"
+          },
+          "link": null
+        },
+        {
+          "label": "extra_prompt",
+          "name": "extra_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "extra_prompt"
+          },
+          "link": null
+        },
+        {
+          "label": "separator",
+          "name": "separator",
+          "type": "STRING",
+          "widget": {
+            "name": "separator"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "text",
+          "name": "text",
+          "type": "STRING",
+          "links": [
+            380,
+            382
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-anima-tools",
+        "ver": "641efbb68b586d40fbf0249038e9b79a6c6ebfa7",
+        "Node name for S&R": "AnimaPromptPlus",
+        "anima_selector_random": {
+          "background": false,
+          "pose": false,
+          "artist": false,
+          "character": false,
+          "clothing": false
+        },
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "",
+        "@eric \\(tianqijiang\\), ",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ", "
+      ]
+    },
+    {
+      "id": 162,
+      "type": "SaveImage",
+      "pos": [
+        -2467.932104707279,
+        -4620.441490686731
+      ],
+      "size": [
+        225,
+        270
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 346
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.12.2",
+        "Node name for S&R": "SaveImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "ComfyUI"
+      ]
+    }
+  ],
+  "links": [
+    [
+      324,
+      174,
+      0,
+      161,
+      0,
+      "LATENT"
+    ],
+    [
+      325,
+      159,
+      0,
+      161,
+      1,
+      "VAE"
+    ],
+    [
+      327,
+      164,
+      0,
+      163,
+      0,
+      "CLIP"
+    ],
+    [
+      328,
+      164,
+      0,
+      166,
+      0,
+      "CLIP"
+    ],
+    [
+      335,
+      171,
+      0,
+      174,
+      0,
+      "MODEL"
+    ],
+    [
+      336,
+      166,
+      0,
+      174,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      337,
+      163,
+      0,
+      174,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      339,
+      176,
+      0,
+      177,
+      0,
+      "INT"
+    ],
+    [
+      340,
+      176,
+      1,
+      177,
+      1,
+      "INT"
+    ],
+    [
+      341,
+      177,
+      0,
+      174,
+      3,
+      "LATENT"
+    ],
+    [
+      343,
+      165,
+      0,
+      171,
+      0,
+      "MODEL"
+    ],
+    [
+      345,
+      161,
+      0,
+      178,
+      0,
+      "IMAGE"
+    ],
+    [
+      346,
+      178,
+      0,
+      162,
+      0,
+      "IMAGE"
+    ],
+    [
+      353,
+      152,
+      0,
+      188,
+      1,
+      "STRING"
+    ],
+    [
+      355,
+      152,
+      0,
+      156,
+      0,
+      "STRING"
+    ],
+    [
+      364,
+      146,
+      0,
+      147,
+      0,
+      "STRING"
+    ],
+    [
+      365,
+      148,
+      0,
+      151,
+      0,
+      "STRING"
+    ],
+    [
+      366,
+      151,
+      0,
+      150,
+      0,
+      "STRING"
+    ],
+    [
+      367,
+      150,
+      0,
+      190,
+      0,
+      "STRING"
+    ],
+    [
+      368,
+      147,
+      0,
+      148,
+      0,
+      "STRING"
+    ],
+    [
+      380,
+      154,
+      0,
+      191,
+      23,
+      "STRING"
+    ],
+    [
+      382,
+      154,
+      0,
+      157,
+      0,
+      "STRING"
+    ],
+    [
+      383,
+      157,
+      0,
+      166,
+      1,
+      "STRING"
+    ]
+  ]
+}

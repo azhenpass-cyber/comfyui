@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Tavo Bridge" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>Tavo ComfyUI Bridge</title>
+    <style>
+      /* PWA 安装提示条 */
+      #pwa-install-banner {
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 9999;
+        padding: 14px 16px;
+        background: linear-gradient(135deg, rgba(10,15,31,0.97), rgba(5,7,15,0.97));
+        border-top: 1px solid rgba(34,211,238,0.35);
+        box-shadow: 0 -4px 24px rgba(34,211,238,0.18);
+        color: #e2e8f0;
+        font-family: "Microsoft YaHei UI", system-ui, sans-serif;
+        font-size: 15px;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      #pwa-install-banner.show { display: flex; }
+      #pwa-install-banner button {
+        min-height: 36px;
+        padding: 0 18px;
+        border: 1px solid var(--neon-magenta, #ff2d95);
+        border-radius: 2px;
+        background: linear-gradient(135deg, rgba(255,45,149,0.85), rgba(184,50,240,0.85));
+        color: #fff;
+        font-family: system-ui, sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="pwa-install-banner">
+      <span>📱 添加到主屏幕，像原生App一样使用</span>
+      <button id="pwa-install-btn">安装</button>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // ── Service Worker 注册 ──
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(function() {});
+      }
+      // ── PWA 安装提示 ──
+      var deferredPrompt = null;
+      var banner = document.getElementById('pwa-install-banner');
+      var btn = document.getElementById('pwa-install-btn');
+      window.addEventListener('beforeinstallprompt', function(e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (banner) banner.classList.add('show');
+      });
+      if (btn) {
+        btn.addEventListener('click', function() {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function(r) {
+            if (banner) banner.classList.remove('show');
+            deferredPrompt = null;
+          });
+        });
+      }
+      window.addEventListener('appinstalled', function() {
+        if (banner) banner.classList.remove('show');
+        deferredPrompt = null;
+      });
+    </script>
+  </body>
+</html>
