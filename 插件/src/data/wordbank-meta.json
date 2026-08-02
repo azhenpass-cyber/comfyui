@@ -1,0 +1,10 @@
+{
+  "note": "Runtime uses inlined bank in panel.html; this file is for editing reference",
+  "version": "4.0.0",
+  "sample": {
+    "quality_sfw": "masterpiece, best quality, score_8, very aesthetic, absurdres, highres, score_8, safe",
+    "quality_nsfw_light": "masterpiece, best quality, score_8, very aesthetic, absurdres, highres, score_8, nsfw, suggestive",
+    "quality_nsfw_medium": "masterpiece, best quality, score_8, very aesthetic, absurdres, highres, score_8, nsfw, explicit",
+    "quality_nsfw_heavy": "masterpiece, best quality, score_8, very aesthetic, absurdres, highres, score_8, nsfw, explicit, uncensored, extremely explicit"
+  }
+}
